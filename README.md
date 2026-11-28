@@ -2,7 +2,8 @@
 
 An offline cost optimisation dashboard for a fictional Indian footwear manufacturer in Howrah, Kanpur and Hosur. The demo shows FY 2026–27 through October 2026 and comparable months from FY 2025–26, using ₹ lakh and ₹ crore.
 
-![CostLens executive overview](screenshots/01-executive-overview.png)
+<img width="1800" height="1250" alt="01-executive-overview" src="https://github.com/user-attachments/assets/e9dd2e0b-44af-46b5-a260-902e5d78fce8" />
+
 
 ## Open locally
 
@@ -27,6 +28,10 @@ An offline cost optimisation dashboard for a fictional Indian footwear manufactu
 
 The data is synthetic. Editing the Excel or CSV copies does not refresh the dashboard. To customise the demo, edit the browser source records in **data/source-data.js** and update the accompanying workbook and CSV copies as needed.
 
-## Publish on GitHub Pages
+## Screenshots:
+<img width="488" height="1055" alt="05-mobile-overview" src="https://github.com/user-attachments/assets/46000628-3c8e-4a76-a7b6-a762398d96b0" />
+<img width="1423" height="2644" alt="04-savings-register" src="https://github.com/user-attachments/assets/49b4901e-4345-4692-b4c7-6ec3446b640a" />
+<img width="1423" height="481" alt="03-cost-diagnostics" src="https://github.com/user-attachments/assets/12dcd435-2c62-4851-b353-19a00cb6e386" />
+<img width="1423" height="589" alt="02-monthly-spend" src="https://github.com/user-attachments/assets/f26784da-6cb1-4775-a7ad-09fef24ec259" />
+<img width="1800" height="1250" alt="01-executive-overview" src="https://github.com/user-attachments/assets/8de8b42a-efa3-4d5a-9b4a-39a58ef868f0" />
 
-Upload the extracted folder contents, preserving subfolders, to the root of your repository. Open **Settings → Pages**, choose **Deploy from a branch**, and select the branch containing **index.html** with **/ (root)**. Open the URL shown there after deployment.
