@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CostLens India | Manufacturing Cost Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1422;--panel:#142238;--line:#2b3c54;--ink:#edf4ff;--muted:#adbed2;--mint:#62e6c2;--amber:#ffbf79}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}header,main,footer{max-width:1360px;margin:auto;padding:24px clamp(16px,4vw,54px)}header{padding-top:42px;background:radial-gradient(ellipse at top right,#193955,transparent 65%)}h1{font-size:clamp(36px,7vw,72px);line-height:1;margin:12px 0;letter-spacing:-.065em}h2,h3,p{margin:0 0 8px}p,small{color:var(--muted)}.eyebrow{font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--mint);font-size:12px}nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}a{color:var(--mint)}.controls,.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}.controls{align-items:end;margin-bottom:18px}label{display:grid;gap:5px;color:var(--muted);font-size:13px}select,button{border:1px solid var(--line);border-radius:8px;background:#101d30;color:var(--ink);padding:10px;font:inherit;width:100%}button{cursor:pointer;font-weight:700}button:hover{border-color:var(--mint)}.panel,.metric{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.metric strong{display:block;font-size:clamp(19px,3vw,30px);letter-spacing:-.035em}.grid{margin:12px 0 22px}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}section{scroll-margin-top:15px}.bars{display:grid;gap:10px;margin-top:12px}.barlabel{display:flex;justify-content:space-between;gap:8px}.track{height:7px;background:#283951;border-radius:10px;overflow:hidden;margin-top:4px}.fill{height:100%;background:var(--mint)}.bad{color:var(--amber)}.badfill{background:var(--amber)}.good{color:var(--mint)}.tablewrap{overflow:auto;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:530px;text-align:left}th,td{padding:9px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:13px}.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,325px),1fr));gap:12px;margin-top:12px}.actiondl{margin-bottom:0}dt{font-weight:750;color:var(--mint);margin-top:9px}dd{margin:0;color:var(--muted)}.actionhead{display:flex;justify-content:space-between;align-items:start;gap:12px}.money{color:var(--mint);white-space:nowrap;font-weight:750}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center}.toolbar button{width:auto}.note{border-left:3px solid var(--mint);padding:4px 0 4px 14px;margin-top:12px}.trend{margin-top:12px;margin-bottom:24px}summary{cursor:pointer;font-weight:750}:focus-visible{outline:2px solid var(--mint);outline-offset:3px}@media(max-width:730px){.split{grid-template-columns:1fr}.toolbar{align-items:start;flex-wrap:wrap}}
+:root{--bg:#0a1220;--panel:#111d30;--line:#26364f;--ink:#f0f5ff;--muted:#aabbd2;--mint:#5ce5c0;--amber:#ffc58e}
+body{padding-left:218px}
+.sidebar{position:fixed;inset:0 auto 0 0;width:218px;border-right:1px solid var(--line);background:#0e192a;padding:27px 15px;display:flex;flex-direction:column;z-index:2}
+.brand{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;font-weight:780;line-height:1.25}
+.brand b,.muted{color:var(--mint)}.brand small{display:block;font-size:10px;margin-top:3px}
+.mark{background:#173d43;color:var(--mint);font-size:22px;padding:5px 8px;border:1px solid #28545b;border-radius:7px}
+.sidebar nav{display:grid;gap:5px;margin-top:34px}
+.sidebar nav a{display:block;color:var(--muted);font-size:13px;font-weight:650;padding:10px;border-radius:7px;text-decoration:none}
+.sidebar nav a:hover,.sidebar nav a:focus-visible{background:#1b2c45;color:var(--ink)}
+.sidebar-note{margin:auto 8px 0;font-size:11px}
+header{border-bottom:1px solid var(--line);padding-top:40px;padding-bottom:30px;background:radial-gradient(ellipse at 88% 0,#172f52,transparent 68%)}
+h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.055em}
+.context{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}
+.context span{font-size:11px;font-weight:650;padding:4px 10px;border:1px solid #32455f;border-radius:50px;color:var(--muted)}
+main,header,footer{padding-left:clamp(16px,3vw,42px);padding-right:clamp(16px,3vw,42px)}
+.controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));background:#0e192a;border:1px solid var(--line);border-radius:12px;padding:13px}
+.metric{position:relative;overflow:hidden}.metric::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:#39617e}.metric:last-child::before{background:var(--mint)}
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.decision{background:linear-gradient(125deg,#132c3a,#131f35 66%)}
+.chart-scroll{overflow-x:auto}.chart-scroll svg{display:block;width:100%;min-width:640px;max-height:290px}.chart-scroll svg text{text-anchor:middle;fill:var(--ink);font-size:11px;font-weight:650}
+.chart-scroll svg .month-label{fill:var(--muted)}.chart-scroll svg line{stroke:var(--line)}.series-0{fill:#54dbb9}.series-1{fill:#6c8dc9}
+.legend{display:flex;gap:17px;margin:14px 0;color:var(--muted);font-size:13px}.legend i{display:inline-block;width:9px;height:9px;background:#54dbb9;border-radius:2px;margin-right:6px}.legend span+span i{background:#6c8dc9}
+.bridge-row{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}.bridge-row:last-child{border:0}.bridge-row:nth-child(3){background:#182942;padding-left:8px;padding-right:8px}
+.matrix{min-width:max-content;font-size:12px}.matrix td,.matrix th{padding:6px}.matrix button{font-size:11px;white-space:nowrap;padding:5px;background:#1a2b41}
+.matrix .bad{background:#34282a;color:var(--amber)}.matrix .good{background:#153739;color:var(--mint)}
+.split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#diagnostics .split{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.register-filter{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.register-filter label{min-width:170px}.stage{margin-top:12px;max-width:190px}.stage select{padding:6px 9px}.money.bad{color:var(--amber)}
+button:disabled{opacity:.5;cursor:default}#overview-title:focus{outline:none}
+@media(max-width:1050px){body{padding-left:0}.sidebar{position:sticky;top:0;width:auto;padding:10px 16px;flex-direction:row;align-items:center;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.sidebar nav{display:flex;min-width:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;margin:0;gap:0}.sidebar nav a{padding:8px}.brand{flex-shrink:0}.sidebar-note,.brand small{display:none}section,footer{scroll-margin-top:65px}}
+@media(max-width:710px){.split,#diagnostics .split{grid-template-columns:minmax(0,1fr)}.brand{font-size:0}.mark{font-size:18px}.grid{gap:8px}.metric,.panel{padding:13px}.chart-scroll svg{min-width:560px}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">▥</span><span>CostLens <b>India</b><small>Manufacturing intelligence</small></span></a>
+  <nav aria-label="Dashboard sections">
+    <a href="#overview">Executive overview</a><a href="#trend">Monthly spend</a><a href="#diagnostics">Cost diagnostics</a><a href="#actions">Savings register</a><a href="#method">Calculation notes</a>
+  </nav>
+  <p class="sidebar-note">Fictional footwear manufacturer<br>Howrah · Kanpur · Hosur</p>
+</aside>
+<header id="top">
+  <div class="eyebrow">Manufacturing finance <span class="muted">/</span> India</div>
+  <h1>Cost optimisation</h1>
+  <p>Track spending against a volume-adjusted budget and turn savings opportunities into owned actions.</p>
+  <div class="context"><span>FY 2026–27 · October close</span><span>Synthetic demo data</span></div>
+</header>
+<main>
+<section id="overview" aria-labelledby="overview-title">
+<h2 id="overview-title" tabindex="-1">Cost overview</h2>
+<form class="controls" id="filters">
+<label>Period<select id="period"><option value="fytd">FY 2026–27 YTD · Apr–Oct</option><option value="prior">FY 2025–26 comparable · Apr–Oct</option><option value="oct">Oct 2026 only</option></select></label>
+<label>Plant<select id="plant"></select></label>
+<label>Cost category<select id="category"></select></label>
+<label>Savings scenario<select id="scenario"><option value="0.6">Conservative · 60%</option><option value="0.8" selected>Base · 80%</option><option value="1">Full target · 100%</option></select></label>
+<button type="reset">Reset filters</button>
+</form>
+<p id="scope" role="status"></p>
+<div class="grid" id="metrics"></div>
+<div class="split"><article class="panel"><h3>Variance by cost category</h3><p>Actual less volume-adjusted budget. Positive is adverse.</p><div id="drivers" class="bars"></div></article>
+<article class="panel decision"><h3>Management brief</h3><div id="insight"></div></article></div>
+</section>
+<section id="trend" class="panel trend"><h2>Monthly cost trend</h2><p>Actual and volume-adjusted budget in ₹ lakh</p>
+<div id="trend-chart" class="chart-scroll"></div>
+<details><summary>Monthly values</summary><div class="tablewrap"><table><thead><tr><th scope="col">Month</th><th scope="col">Actual</th><th scope="col">Flex budget</th><th scope="col">Variance</th></tr></thead><tbody id="months"></tbody></table></div></details></section>
+<section id="diagnostics" aria-labelledby="diag-title">
+<h2 id="diag-title">Cost diagnostics</h2>
+<div class="split">
+<article class="panel"><h3>Budget-to-actual bridge</h3><p>See how production volume and cost performance move the budget to actual spend.</p><div id="bridge"></div></article>
+<article class="panel"><h3>Plant × cost category</h3><p>Variance against flex budget. Select a cell to investigate a plant and category.</p><div id="matrix" class="tablewrap"></div></article>
+</div>
+</section>
+<section id="actions">
+<div class="toolbar"><div><h2>Savings register</h2><p>Prospective initiatives as of 31 October 2026 · Ranked by first-year net savings</p></div><button id="download" type="button">Export action plan CSV</button></div>
+<p id="action-summary"></p>
+<div id="pipeline" class="grid"></div>
+<div class="register-filter"><label>Initiative status<select id="status-filter"><option value="">All statuses</option></select></label><small>Status changes stay in this browser. CSV export follows the register filters.</small></div>
+<div id="cards" class="actions"></div>
+</section>
+</main>
+<footer id="method"><details class="panel"><summary>Calculation notes</summary>
+<p><strong>Cost baseline.</strong> Actual and plan are simulated in ₹ lakh. Flex budget = fixed budget + planned variable cost × (actual volume ÷ planned volume). Actual cost per pair uses output counted once per plant-month. Figures reflect the selected cost category.</p>
+<p><strong>Savings pipeline.</strong> Gross steady-state annual opportunity = targetable annual spend × target reduction. Scenario-adjusted annual run rate = gross opportunity × scenario capture. First-year net = scenario run rate × (12 − months to benefit) ÷ 12 − one-time implementation cost. First year means the next 12 months from approval. Payback includes the delay before recurring benefits start. Inputs are illustrative and projects target separate cost pools. Taxes, financing and discounting are excluded.</p>
+<p><strong>Period scope.</strong> The period filter changes historical costs. The plant and category filters also narrow the forward savings pipeline, whose snapshot date stays fixed. Savings are modeled estimates. Finance should verify credited savings against a like-for-like baseline and check quality, service and uptime before scaling.</p></details></footer>
+<script src="data/source-data.js"></script>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const put = (id, html) => { get(id).innerHTML = html; };
+const indian = (value, digits=1) => value.toLocaleString('en-IN',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+const money = value => (value < 0 ? '−' : '') + '₹' + (Math.abs(value)>=100 ? indian(Math.abs(value)/100,2)+' Cr' : indian(Math.abs(value))+' L');
+const signed = value => (value>0?'+':'')+money(value);
+const sum = (rows,key) => rows.reduce((total,row)=>total+row[key],0);
+const variance = rows => sum(rows,'actual') - sum(rows,'flex');
+const tone = value => value > 0 ? 'bad' : 'good';
+const statuses = ['Proposed','Baseline review','Pilot running','Approved','Implemented'];
+
+let savedStages = {};
+try { savedStages = JSON.parse(localStorage.getItem('costlens-stage-v2') || '{}') || {}; } catch {}
+const stageFor = item => statuses.includes(savedStages[item.name]) ? savedStages[item.name] : item.stage;
+const stageOptions = chosen => statuses.map(stage=>`<option${chosen===stage?' selected':''}>${stage}</option>`).join('');
+get('status-filter').insertAdjacentHTML('beforeend',stageOptions(''));
+let exportRows = [];
+for (const [id, options] of [['plant',plants],['category',categories]]) {
+  put(id,'<option value="">All '+(id === 'plant'?'plants':'categories')+'</option>'+options.map(value=>'<option>'+value+'</option>').join(''));
+}
+function render() {
+  const period = get('period').value;
+  const plant = get('plant').value;
+  const category = get('category').value;
+  const capture = Number(get('scenario').value);
+  const inScope = row => (!plant || row.plant === plant) && (!category || row.category === category);
+  const rows = ledger.filter(row => inScope(row) && row.year === (period === 'prior' ? 2025 : 2026) && (period !== 'oct' || row.month === 6));
+  const actual = sum(rows,'actual');
+  const flex = sum(rows,'flex');
+  const gap = actual-flex;
+  const pairsByPlantMonth = new Map(rows.map(row=>[row.plant+row.month,row.actualPairs]));
+  const pairs = [...pairsByPlantMonth.values()].reduce((total,value)=>total+value,0);
+  exportRows = initiatives.filter(inScope).map(item=>{
+    const runRate = item.spend * item.reduction * capture;
+    return {...item,runRate,net:runRate*(12-item.delay)/12-item.cost,payback:item.delay+12*item.cost/runRate};
+  }).sort((a,b)=>b.net-a.net);
+  const firstYear = sum(exportRows,'net');
+  const top = exportRows[0];
+  const plan = sum(rows,'plan');
+  const volume = flex-plan;
+  put('bridge',[
+    ['Original budget',money(plan),''],
+    ['Production volume effect',signed(volume),tone(volume)],
+    ['Volume-adjusted budget',money(flex),''],
+    ['Cost performance effect',signed(gap),tone(gap)],
+    ['Actual spend',money(actual),'']
+  ].map(([label,value,style])=>`<div class="bridge-row"><span>${label}</span><strong class="${style}">${value}</strong></div>`).join(''));
+  renderMatrix(rows);
+  renderTrend(rows);
+  get('scope').textContent = get('period').selectedOptions[0].textContent+' · '+(plant||'All plants')+' · '+(category||'All categories');
+  put('metrics',[
+    ['Actual spend',money(actual),'Selected historical period',''],
+    ['Flex budget',money(flex),'Adjusted for actual output',''],
+    ['Cost variance',signed(gap),indian(gap/flex*100)+'% vs flex budget',tone(gap)],
+    ['Cost per pair','₹'+indian(actual*100000/pairs,2),indian(pairs,0)+' pairs produced',''],
+    ['First-year net opportunity',money(firstYear),'Next 12 months · modeled',firstYear < 0 ? 'bad' : 'good']
+  ].map(([label,value,note,style])=>'<article class="metric"><small>'+label+'</small><strong class="'+style+'">'+value+'</strong><small>'+note+'</small></article>').join(''));
+  const drivers = [...new Set(rows.map(row=>row.category))].map(name=>({name,gap:variance(rows.filter(row=>row.category===name))})).sort((a,b)=>b.gap-a.gap);
+  const scale = Math.max(...drivers.map(row=>Math.abs(row.gap)),.01);
+  put('drivers',drivers.map(row=>`<div><div class="barlabel"><span>${row.name}</span><strong class="${tone(row.gap)}">${signed(row.gap)}</strong></div><div class="track" aria-hidden="true"><div class="fill ${row.gap>0?'badfill':''}" style="width:${Math.abs(row.gap)/scale*100}%"></div></div></div>`).join(''));
+  const driver = drivers[0];
+  const historical = driver.gap>0
+    ? `${driver.name} has the largest overspend at ${money(driver.gap)} against the flex budget. Check unit rates and usage before attributing the gap to a specific cause.`
+    : 'All selected categories are at or below the flex budget. Verify that lower spending held alongside quality and delivery performance.';
+  const recommendation = top
+    ? `<p class="note"><strong>${top.net>0?'Start with':'Review before funding'} ${top.name.toLowerCase()} at ${top.plant}.</strong> The selected scenario gives ${money(top.net)} in modeled first-year net savings. ${top.owner} owns the next step. ${top.next}</p>`
+    : '<p class="note">This plant and category have no modeled initiatives. Check the underlying spend and log an opportunity for review.</p>';
+  const priorRows = ledger.filter(row=>inScope(row) && row.year===2025 && (period!=='oct' || row.month===6));
+  const priorVariance = variance(priorRows)/sum(priorRows,'flex')*100;
+  const movement = gap/flex*100-priorVariance;
+  const comparable = period === 'prior' ? '' :
+    `<p class="brief-comparison">Variance rate was ${indian(Math.abs(movement))} percentage points ${movement>=0?'higher':'lower'} than the same months last year.</p>`;
+  put('insight',`<p>${historical}</p>${comparable}${recommendation}`);
+  put('months',[...new Set(rows.map(row=>row.month))].map(month=>{
+    const slice=rows.filter(row=>row.month===month);
+    const gap=variance(slice);
+    return `<tr><th scope="row">${slice[0].name} ${slice[0].year}</th><td>${indian(sum(slice,'actual'))}</td><td>${indian(sum(slice,'flex'))}</td><td class="${tone(gap)}">${gap>0?'+':''}${indian(gap)}</td></tr>`;
+  }).join(''));
+  get('action-summary').textContent = exportRows.length
+    ? exportRows.length+' initiatives · '+money(sum(exportRows,'runRate'))+' annual run rate · '+money(firstYear)+' first-year net'
+    : 'No initiatives match these filters.';
+  put('pipeline',statuses.map(stage=>{
+    const group=exportRows.filter(item=>stageFor(item)===stage);
+    return `<article class="metric"><small>${stage}</small><strong>${group.length}</strong><small>${money(sum(group,'net'))} modeled net</small></article>`;
+  }).join(''));
+  const selectedStatus=get('status-filter').value;
+  exportRows=exportRows.filter(item=>!selectedStatus || stageFor(item)===selectedStatus);
+  get('download').disabled = !exportRows.length;
+  put('cards',exportRows.length ? exportRows.map(item=>`<article class="panel">
+    <div class="actionhead"><small>${item.plant} · ${item.category}</small><span class="money ${item.net<0?'bad':''}">${money(item.net)} net</span></div>
+    <h3>${item.name}</h3><small>${item.owner} · ${item.delay} month${item.delay===1?'':'s'} to first benefit</small>
+    <label class="stage">Initiative status<select data-stage="${initiatives.findIndex(row=>row.name===item.name)}">${stageOptions(stageFor(item))}</select></label>
+    <dl class="actiondl"><dt>How to do it</dt><dd>${item.how}</dd>
+    <dt>Expected impact</dt><dd>${money(item.runRate)} annual run rate · ${money(item.cost)} one-time cost · ${indian(item.payback)} months simple payback. Target ${indian(item.reduction*100)}% reduction on ${money(item.spend)} in annual spend before scenario adjustment.</dd>
+    <dt>Next action</dt><dd>${item.next}</dd><dt>Validation before scaling</dt><dd>${item.validation}</dd></dl>
+  </article>`).join('') : '<p class="panel">No initiatives match the current register filters.</p>');
+}
+
+function renderMatrix(rows) {
+  const selectedPlants=[...new Set(rows.map(row=>row.plant))];
+  const selectedCategories=[...new Set(rows.map(row=>row.category))];
+  put('matrix',`<table class="matrix"><thead><tr><th scope="col">Plant</th>${selectedCategories.map(name=>`<th scope="col">${name}</th>`).join('')}</tr></thead><tbody>${selectedPlants.map(plant=>
+    `<tr><th scope="row">${plant}</th>${selectedCategories.map(category=>{
+      const gap=variance(rows.filter(row=>row.plant===plant && row.category===category));
+      return `<td><button type="button" class="${tone(gap)}" data-plant="${plant}" data-category="${category}" aria-label="${plant} ${category}, ${signed(gap)}">${signed(gap)}</button></td>`;
+    }).join('')}</tr>`
+  ).join('')}</tbody></table>`);
+}
+function renderTrend(rows) {
+  const monthly=[...new Set(rows.map(row=>row.month))].map(month=>{
+    const slice=rows.filter(row=>row.month===month);
+    return {name:slice[0].name,actual:sum(slice,'actual'),flex:sum(slice,'flex')};
+  });
+  const width=Math.max(420,monthly.length*107);
+  const max=Math.max(...monthly.map(row=>Math.max(row.actual,row.flex)));
+  const baseline=177;
+  const col=(width-28)/monthly.length;
+  const legend='<div class="legend"><span><i></i>Actual</span><span><i></i>Flex budget</span></div>';
+  const pairs=monthly.map((row,index)=>{
+    const center=14+col*(index+.5);
+    const bars=[row.actual,row.flex].map((value,series)=>{
+      const x=center+(series===0?-22:22);
+      const height=value/max*135;
+      return `<rect x="${x-15}" y="${baseline-height}" width="30" height="${height}" rx="4" class="series-${series}"/><text x="${x}" y="${baseline-height-7}">${indian(value,0)}</text>`;
+    }).join('');
+    return bars+`<text x="${center}" y="201" class="month-label">${row.name}</text>`;
+  }).join('');
+  put('trend-chart',legend+`<svg viewBox="0 0 ${width} 219" role="img" aria-label="Monthly actual and flexible budget in lakh rupees. Exact values available in the monthly values table."><line x1="14" x2="${width-14}" y1="${baseline}" y2="${baseline}"/>${pairs}</svg>`);
+}
+get('matrix').addEventListener('click',event=>{
+  const cell=event.target.closest('button[data-plant]');
+  if (!cell) return;
+  get('plant').value=cell.dataset.plant;
+  get('category').value=cell.dataset.category;
+  render();
+  get('overview-title').focus();
+});
+get('status-filter').addEventListener('change',render);
+get('cards').addEventListener('change',event=>{
+  const select=event.target.closest('select[data-stage]');
+  if (!select) return;
+  savedStages[initiatives[Number(select.dataset.stage)].name]=select.value;
+  try { localStorage.setItem('costlens-stage-v2',JSON.stringify(savedStages)); } catch {}
+  render();
+  const replacement=get('cards').querySelector(`select[data-stage="${select.dataset.stage}"]`);
+  (replacement || get('status-filter')).focus();
+});
+
+get('filters').addEventListener('change',render);
+get('filters').addEventListener('reset',()=>{ get('status-filter').value=''; setTimeout(render,0); });
+get('download').addEventListener('click',()=>{
+  const csv = [
+    ['Plant','Category','What to do','Owner','Status','Scenario capture','Annual run rate INR lakh','First-year net INR lakh','One-time cost INR lakh','Payback months','How to do it','Next action','Validation'],
+    ...exportRows.map(item=>[item.plant,item.category,item.name,item.owner,stageFor(item),Number(get('scenario').value),item.runRate.toFixed(2),item.net.toFixed(2),item.cost.toFixed(2),item.payback.toFixed(1),item.how,item.next,item.validation])
+  ].map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href=url;
+  link.download='costlens-action-plan.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+</script>
+</body>
+</html>
